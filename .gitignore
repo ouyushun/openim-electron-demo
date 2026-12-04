@@ -36,3 +36,7 @@ yarn.lock
 # sdk core
 open-im-sdk-core.*
 OpenIM_*
+
+# TLS 私钥不入库
+config/tls/*.key
+config/tls/*.crt

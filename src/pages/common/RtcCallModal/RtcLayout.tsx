@@ -9,6 +9,7 @@ import {
 import { PublicUserItem } from "@openim/wasm-client-sdk/lib/types/entity";
 import { Spin } from "antd";
 import clsx from "clsx";
+import { t } from "i18next";
 import {
   ConnectionState,
   LocalParticipant,
@@ -48,6 +49,7 @@ export const RtcLayout = ({
 }: IRtcLayoutProps) => {
   const isVideoCall = inviteData?.invitation?.mediaType === "video";
   const tracks = useTracks([Track.Source.Camera]);
+  const hasLocalCamera = tracks.some((track) => isLocal(track.participant));
   const remoteParticipant = tracks.find((track) => !isLocal(track.participant));
   const remoteParticipantInstance = remoteParticipant?.participant;
   const isWaiting = !connect && !isConnected;
@@ -96,6 +98,11 @@ export const RtcLayout = ({
           )}
         >
           {renderContent()}
+          {isConnected && isVideoCall && !hasLocalCamera && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-[110px] px-6 text-center text-xs leading-5 text-white/70">
+              {t("placeholder.cameraUnavailable")}
+            </div>
+          )}
           {inviteData?.invitation && (
             <RtcControl
               isWaiting={isWaiting}

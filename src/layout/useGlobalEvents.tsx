@@ -128,8 +128,11 @@ export function useGlobalEvent() {
     const IMToken = (await getIMToken()) as string;
     const IMUserID = (await getIMUserID()) as string;
     try {
-      const apiAddr = import.meta.env.VITE_API_URL;
-      const wsAddr = import.meta.env.VITE_WS_URL;
+      const wsProtocol = location.protocol === "https:" ? "wss" : "ws";
+      const apiAddr = import.meta.env.VITE_API_URL || `${location.origin}/api`;
+      const wsAddr =
+        import.meta.env.VITE_WS_URL ||
+        `${wsProtocol}://${location.host}/msg_gateway`;
       if (window.electronAPI) {
         await IMSDK.initSDK({
           platformID: window.electronAPI?.getPlatform() ?? 5,

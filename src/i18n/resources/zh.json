@@ -113,7 +113,8 @@
     "publishFailed": "发布失败！",
     "notCanAddFriend": "对方已设置不允许被添加为好友！",
     "isJoinCalling": "群通话进行中，是否直接加入？",
-    "fileTypeError": "不支持的文件类型或文件夹！"
+    "fileTypeError": "不支持的文件类型或文件夹！",
+    "mediaInsecureContext": "当前页面不是 HTTPS，浏览器禁止访问摄像头和麦克风，请用 https:// 打开后再发起通话"
   },
   "placeholder": {
     "conversation": "会话",
@@ -377,7 +378,8 @@
     "forbidAddMember": "不允许添加群成员为好友",
     "applyNeedInvite": "群成员邀请无需验证",
     "applyNeedVerification": "需要发送验证消息",
-    "applyAll": "允许所有人加群"
+    "applyAll": "允许所有人加群",
+    "cameraUnavailable": "摄像头未开启（非 HTTPS 时浏览器会禁用摄像头）"
   },
   "empty": {
     "noMoments": "暂无动态",

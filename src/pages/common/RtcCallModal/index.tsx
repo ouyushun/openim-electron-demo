@@ -42,6 +42,13 @@ const RtcCallModal: ForwardRefRenderFunction<
 
   const isRecv = selfID !== invitation?.inviterUserID;
 
+  // 浏览器只在安全上下文（HTTPS 或 localhost）开放 getUserMedia，
+  // 纯 http:// 访问时 navigator.mediaDevices 为 undefined，摄像头和麦克风都拿不到，
+  // 表现为「通话已接通但画面全黑、麦克风静音」，这里提前拦下并给出明确提示。
+  const mediaBlocked =
+    !window.isSecureContext &&
+    !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+
   const clearTimer = useCallback(() => clearTimeout(timer.current), []);
 
   const closeOverlayAndClearTimer = useCallback(() => {
@@ -104,8 +111,25 @@ const RtcCallModal: ForwardRefRenderFunction<
 
   useEffect(() => {
     if (!isOverlayOpen) return;
+    if (mediaBlocked) {
+      feedbackToast({ msg: t("toast.mediaInsecureContext") });
+      const inviterID = invitation?.inviterUserID;
+      if (isRecv && inviterID) {
+        void sendCustomSignal(inviterID, CustomType.CallingCancel);
+      }
+      closeOverlayAndClearTimer();
+      return;
+    }
     void tryInvite();
-  }, [isOverlayOpen, tryInvite]);
+  }, [
+    isOverlayOpen,
+    tryInvite,
+    mediaBlocked,
+    isRecv,
+    invitation?.inviterUserID,
+    sendCustomSignal,
+    closeOverlayAndClearTimer,
+  ]);
 
   const connectRtc = useCallback(
     (data?: AuthData) => {

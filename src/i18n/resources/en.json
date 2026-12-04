@@ -112,7 +112,8 @@
     "getLogFailed": "Failed to retrieve the log file!",
     "publishFailed": "Failed to publish!",
     "notCanAddFriend": "The other party has been set up not to be added as a friend!",
-    "fileTypeError": "Unsupported file type or folder!"
+    "fileTypeError": "Unsupported file type or folder!",
+    "mediaInsecureContext": "Camera and microphone are blocked because this page is not served over HTTPS. Open the site via https:// and try again."
   },
   "placeholder": {
     "conversation": "Conversation",
@@ -376,7 +377,8 @@
     "forbidAddMember": "Forbidden to add group members as friends",
     "applyNeedInvite": "Group member invitation doesn't need verification",
     "applyNeedVerification": "Verification message required",
-    "applyAll": "Allow everyone to join the group"
+    "applyAll": "Allow everyone to join the group",
+    "cameraUnavailable": "Camera is off (browsers disable it on non-HTTPS pages)"
   },
   "empty": {
     "noMoments": "No moments available",
