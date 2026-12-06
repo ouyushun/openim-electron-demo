@@ -3,12 +3,13 @@ import { useMutation } from "react-query";
 import { v4 as uuidv4 } from "uuid";
 
 import { useUserStore } from "@/store";
+import { getChatBaseUrl } from "@/utils/baseUrl";
 import createAxiosInstance from "@/utils/request";
 import { getChatToken } from "@/utils/storage";
 
 import { errorHandle } from "./errorHandle";
 
-const request = createAxiosInstance(import.meta.env.VITE_CHAT_URL);
+const request = createAxiosInstance(getChatBaseUrl());
 
 const platform = window.electronAPI?.getPlatform() ?? 5;
 

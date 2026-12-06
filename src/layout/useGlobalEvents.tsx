@@ -26,6 +26,7 @@ import {
 } from "@/pages/chat/queryChat/useHistoryMessageList";
 import { useConversationStore, useUserStore } from "@/store";
 import { useContactStore } from "@/store/contact";
+import { getApiAddr, getWsAddr } from "@/utils/baseUrl";
 import { feedbackToast } from "@/utils/common";
 import { emit } from "@/utils/events";
 import { initStore } from "@/utils/imCommon";
@@ -128,11 +129,8 @@ export function useGlobalEvent() {
     const IMToken = (await getIMToken()) as string;
     const IMUserID = (await getIMUserID()) as string;
     try {
-      const wsProtocol = location.protocol === "https:" ? "wss" : "ws";
-      const apiAddr = import.meta.env.VITE_API_URL || `${location.origin}/api`;
-      const wsAddr =
-        import.meta.env.VITE_WS_URL ||
-        `${wsProtocol}://${location.host}/msg_gateway`;
+      const apiAddr = getApiAddr();
+      const wsAddr = getWsAddr();
       if (window.electronAPI) {
         await IMSDK.initSDK({
           platformID: window.electronAPI?.getPlatform() ?? 5,

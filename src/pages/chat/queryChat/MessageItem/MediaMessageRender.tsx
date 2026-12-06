@@ -2,6 +2,8 @@ import { MessageStatus } from "@openim/wasm-client-sdk";
 import { Image, Spin } from "antd";
 import { FC } from "react";
 
+import { normalizeObjectUrl } from "@/utils/baseUrl";
+
 import { IMessageItemProps } from ".";
 
 const min = (a: number, b: number) => (a > b ? b : a);
@@ -17,7 +19,9 @@ const MediaMessageRender: FC<IMessageItemProps> = ({ message }) => {
   const adaptedHight = min(minHeight, snapshotMaxHeight) + 10;
   const adaptedWidth = min(imageWidth, 200) + 10;
 
-  const sourceUrl = pictureElem.snapshotPicture?.url || pictureElem.sourcePicture.url;
+  const sourceUrl = normalizeObjectUrl(
+    pictureElem.snapshotPicture?.url || pictureElem.sourcePicture.url,
+  );
   const isSending = message.status === MessageStatus.Sending;
   const minStyle = { minHeight: `${adaptedHight}px`, minWidth: `${adaptedWidth}px` };
 
