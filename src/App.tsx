@@ -7,6 +7,7 @@ import { ReactQueryDevtools } from "react-query/devtools";
 import { RouterProvider } from "react-router-dom";
 
 import AntdGlobalComp from "./AntdGlobalComp";
+import TestAccountsTip from "./components/TestAccountsTip";
 import router from "./routes";
 import { useUserStore } from "./store";
 
@@ -35,6 +36,7 @@ function App() {
         <Suspense fallback={<div>loading...</div>}>
           <AntdApp>
             <AntdGlobalComp />
+            <TestAccountsTip />
             <RouterProvider router={router} />
           </AntdApp>
         </Suspense>
